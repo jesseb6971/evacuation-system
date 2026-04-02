@@ -1,0 +1,10 @@
+<h2>Evacuation Check-In</h2>
+<form method="POST">
+    <input name="name" placeholder="Your Name" required><br><br>
+    <input name="location" value="{{ location }}" readonly><br><br>
+    <select name="status">
+        <option>Safe</option>
+        <option>Need Assistance</option>
+    </select><br><br>
+    <button type="submit">Check In</button>
+</form>

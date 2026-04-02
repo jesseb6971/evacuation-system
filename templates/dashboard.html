@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="refresh" content="5">
+<style>
+body { background:black; color:white; font-family:Arial; }
+.card { padding:20px; margin:10px; display:inline-block; }
+.green { background:green; }
+.yellow { background:orange; }
+.red { background:red; }
+</style>
+</head>
+<body>
+
+<h1>🚨 Command Center</h1>
+
+<a href="/start_drill">Start Drill</a> |
+<a href="/end_drill">End Drill</a>
+
+<div>
+{% for s in summary %}
+<div class="card {{ s.status }}">
+<h2>{{ s.location }}</h2>
+<p>{{ s.checked }} / {{ s.total }}</p>
+<p>Missing: {{ s.missing }}</p>
+</div>
+{% endfor %}
+</div>
+
+<h2>⚠ Needs Assistance</h2>
+<ul>
+{% for a in assistance %}
+<li>{{ a[0] }} ({{ a[1] }})</li>
+{% endfor %}
+</ul>
+
+<h2>🚨 Missing</h2>
+<ul>
+{% for m in missing %}
+<li>{{ m[0] }} ({{ m[1] }})</li>
+{% endfor %}
+</ul>
+
+</body>
+</html>
